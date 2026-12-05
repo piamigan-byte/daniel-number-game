@@ -1,0 +1,33 @@
+/* Chaque thème ne change que des couleurs : la disposition reste identique. */
+
+:root, [data-theme="vert"] {
+    --bg: #ffffff; --surface: #ecf8ee; --border: #b9e0c0;
+    --accent: #008000; --accent-strong: #008000; --on-accent: #ffffff;
+    --text: #14301a; --muted: #5b7a61;
+    --lt: #0b5fb0; --gt: #a0176b; --warn: #b45f06;
+}
+
+[data-theme="rose"] {
+    --bg: #ffffff; --surface: #fde8ef; --border: #f5b8cc;
+    --accent: #d81b60; --accent-strong: #ad1457; --on-accent: #ffffff;
+    --text: #3d1020; --muted: #8a5568;
+}
+
+[data-theme="orange"] {
+    --bg: #ffffff; --surface: #fff3d6; --border: #f2d08a;
+    --accent: #f5a623; --accent-strong: #8a5a00; --on-accent: #2b1c00;
+    --text: #2b1c00; --muted: #7a6330;
+}
+
+[data-theme="bordeaux"] {
+    --bg: #ffffff; --surface: #f8e6ea; --border: #e2b4be;
+    --accent: #800020; --accent-strong: #800020; --on-accent: #ffffff;
+    --text: #3a0a14; --muted: #7d4b57;
+}
+
+[data-theme="sombre"] {
+    --bg: #121212; --surface: #1e1e1e; --border: #333333;
+    --accent: #2ecc71; --accent-strong: #5ee08a; --on-accent: #06240f;
+    --text: #eaeaea; --muted: #9aa0a6;
+    --lt: #4fc3f7; --gt: #f06292; --warn: #ffb74d;
+}
