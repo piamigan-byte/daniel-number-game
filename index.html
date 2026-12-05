@@ -9,88 +9,92 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Daniel">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#121212">
-    <style>
-        :root { --bg-color:#121212; --text-color:#00ff00; --input-bg:#1e1e1e; --btn-bg:#333; --footer-color:#555; }
-        body { background-color:var(--bg-color); color:var(--text-color); font-family:'Courier New',Courier,monospace;
-               display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; margin:0; text-align:center;
-               padding:20px; box-sizing:border-box; }
-        main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; max-width:420px; margin:0 auto; }
-        h1 { font-size:1.8rem; margin-bottom:5px; }
-        h2 { font-size:1.2rem; margin:10px 0; }
-        section { width:100%; display:flex; flex-direction:column; align-items:center; }
-        .stats { font-size:0.9rem; margin-bottom:6px; color:#888; }
-        .interval { font-size:0.9rem; margin-bottom:14px; color:#aaa; }
-        .message { font-size:1.2rem; min-height:30px; margin-bottom:14px; font-weight:bold; }
-        input { background-color:var(--input-bg); border:1px solid var(--text-color); color:var(--text-color);
-                font-family:inherit; font-size:1.2rem; padding:10px; width:160px; text-align:center; margin-bottom:10px; }
-        button { background-color:var(--btn-bg); color:var(--text-color); border:1px solid var(--text-color);
-                 font-family:inherit; font-size:1rem; padding:10px 20px; cursor:pointer; width:240px; margin-top:10px; }
-        button:active { background-color:var(--text-color); color:var(--bg-color); }
-        button.small { width:150px; font-size:0.9rem; }
-        .hidden { display:none !important; }
-        footer { margin-top:auto; padding-top:20px; font-size:0.8rem; color:var(--footer-color); font-style:italic; }
-        ul.history { list-style:none; padding:0; margin:12px 0 0; width:100%; max-height:30vh; overflow-y:auto; text-align:left;
-                     border-top:1px solid #333; font-size:0.95rem; }
-        ul.history li { padding:4px 8px; border-bottom:1px solid #222; display:flex; justify-content:space-between; }
-        .lt { color:#00ffff; } .gt { color:#ff00ff; } .win { color:#00ff00; font-weight:bold; }
-        .records-list { width:100%; text-align:left; font-size:0.95rem; }
-        .records-list div { padding:6px 8px; border-bottom:1px solid #222; }
-        .help-text { text-align:left; font-size:0.95rem; line-height:1.45; }
-        .help-text p { margin:8px 0; }
-        .help-text strong { color:#fff; }
-    </style>
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#ffffff" id="meta-theme-color">
+    <script>
+        /* Applique le thème sauvegardé avant l'affichage, pour éviter un flash de couleur */
+        try {
+            var savedTheme = JSON.parse(localStorage.getItem('daniel-theme'));
+            if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
-    <main>
-        <h1>🤖 Daniel</h1>
 
-        <!-- MENU -->
-        <section id="screen-menu">
-            <button onclick="startGame()">Jouer</button>
-            <button onclick="showRecords()">Historique des records</button>
-            <button onclick="showLevels()">Changement de niveau</button>
-            <button onclick="showScreen('help')">Aide</button>
+    <div id="splash"><h1 class="splash-name">Daniel</h1></div>
+
+    <main id="app">
+
+        <!-- ACCUEIL -->
+        <section id="screen-home" class="screen">
+            <h1 class="app-title">Daniel</h1>
+            <p class="subtitle">Choisis un jeu</p>
+            <button data-go="ng-menu">🔢 Number Game</button>
+            <button data-go="quiz">🎓 Culture Quiz</button>
+            <button data-go="settings">⚙️ Paramètres</button>
         </section>
 
-        <!-- JEU -->
-        <section id="screen-game" class="hidden">
-            <div class="stats" id="stats"></div>
-            <div class="interval" id="interval"></div>
-            <div class="message" id="message"></div>
+        <!-- NUMBER GAME : MENU -->
+        <section id="screen-ng-menu" class="screen hidden">
+            <h2>Number Game</h2>
+            <button id="ng-play" class="primary">Jouer</button>
+            <button data-go="ng-records">Historique des records</button>
+            <button data-go="ng-levels">Changement de niveau</button>
+            <button data-go="ng-badges">Mes badges</button>
+            <button data-go="ng-help">Aide</button>
+            <button class="small" data-go="home">← Accueil</button>
+        </section>
 
-            <div id="game-area">
-                <input type="number" id="guessInput" placeholder="?" autocomplete="off" inputmode="numeric">
+        <!-- NUMBER GAME : PARTIE -->
+        <section id="screen-ng-game" class="screen hidden">
+            <div class="stats" id="ng-stats"></div>
+            <div class="interval" id="ng-interval"></div>
+            <div class="message" id="ng-message"></div>
+
+            <div id="ng-game-area">
+                <input type="number" id="ng-input" placeholder="?" autocomplete="off" inputmode="numeric">
                 <br>
-                <button onclick="checkGuess()">Valider</button>
+                <button id="ng-validate" class="primary">Valider</button>
             </div>
 
-            <div id="end-area" class="hidden">
-                <button onclick="startGame()">Rejouer</button>
-                <button id="nextLevelBtn" onclick="nextLevel()">Niveau suivant</button>
+            <div id="ng-end-area" class="hidden">
+                <p class="motivation" id="ng-motivation"></p>
+                <div id="ng-badge-box" class="badge-win hidden"></div>
+                <button id="ng-replay" class="primary">Rejouer</button>
+                <button id="ng-next">Niveau suivant</button>
             </div>
 
-            <button class="small" onclick="showScreen('menu')">← Menu</button>
-            <ul class="history" id="history"></ul>
+            <button class="small" data-go="ng-menu">← Menu</button>
+            <ul class="history" id="ng-history"></ul>
         </section>
 
-        <!-- NIVEAUX -->
-        <section id="screen-levels" class="hidden">
+        <!-- NUMBER GAME : NIVEAUX -->
+        <section id="screen-ng-levels" class="screen hidden">
             <h2>Choisis un niveau</h2>
-            <div id="levels-list"></div>
-            <button class="small" onclick="showScreen('menu')">← Menu</button>
+            <div id="ng-levels-list"></div>
+            <button class="small" data-go="ng-menu">← Menu</button>
         </section>
 
-        <!-- RECORDS -->
-        <section id="screen-records" class="hidden">
+        <!-- NUMBER GAME : RECORDS -->
+        <section id="screen-ng-records" class="screen hidden">
             <h2>Historique des records</h2>
-            <div class="records-list" id="records-list"></div>
-            <button class="small" onclick="showScreen('menu')">← Menu</button>
+            <div class="records-list" id="ng-records-list"></div>
+            <button class="small" data-go="ng-menu">← Menu</button>
         </section>
 
-        <!-- AIDE -->
-        <section id="screen-help" class="hidden">
+        <!-- NUMBER GAME : BADGES -->
+        <section id="screen-ng-badges" class="screen hidden">
+            <h2>Mes badges</h2>
+            <p class="subtitle" id="ng-badges-count"></p>
+            <div class="badge-grid" id="ng-badges-list"></div>
+            <button class="small" data-go="ng-menu">← Menu</button>
+        </section>
+
+        <!-- NUMBER GAME : AIDE -->
+        <section id="screen-ng-help" class="screen hidden">
             <h2>Aide</h2>
             <div class="help-text">
                 <p><strong>But :</strong> trouver le nombre mystère en un minimum d'essais. Après chaque essai, Daniel te dit si ton nombre est trop petit ou trop grand.</p>
@@ -98,229 +102,39 @@
                 <p><strong>Exemple (1 à 100) :</strong> tu essaies 50. « Trop petit » ? Le nombre est entre 51 et 100, donc tu essaies 75. « Trop grand » ? Il est entre 51 et 74, et ainsi de suite. À chaque essai, la moitié des nombres restants est éliminée.</p>
                 <p><strong>Pourquoi c'est la stratégie optimale :</strong> aucune autre méthode n'élimine plus de nombres par essai dans le pire des cas. Elle garantit de trouver le nombre en au plus ⌊log₂(N)⌋ + 1 essais, soit 7 essais pour 1 à 100, et 10 pour 1 à 1000.</p>
                 <p><strong>Score :</strong> « PARFAIT » = exactement ce maximum garanti. « Chanceux » = moins d'essais que ce maximum (possible grâce à la chance).</p>
+                <p><strong>Badges :</strong> gagner un niveau pour la première fois te donne le badge de ce niveau. Les badges sont conservés.</p>
             </div>
-            <button class="small" onclick="showScreen('menu')">← Menu</button>
+            <button class="small" data-go="ng-menu">← Menu</button>
         </section>
+
+        <!-- CULTURE QUIZ -->
+        <section id="screen-quiz" class="screen hidden">
+            <h2>Culture Quiz</h2>
+            <div class="card" id="quiz-card"></div>
+            <p class="subtitle" id="quiz-progress"></p>
+            <button id="quiz-next" class="primary">Nouvelle info</button>
+            <button class="small" data-go="home">← Accueil</button>
+        </section>
+
+        <!-- PARAMÈTRES -->
+        <section id="screen-settings" class="screen hidden">
+            <h2>Paramètres</h2>
+            <p class="subtitle">Thème</p>
+            <div id="theme-list"></div>
+            <button class="small" data-go="home">← Accueil</button>
+        </section>
+
     </main>
 
     <footer>Dédicacé à Daniel</footer>
 
-    <script>
-        const MAX_LEVEL = 8;
-        const RECORDS_KEY = 'daniel-records';
-        const LEVEL_KEY = 'daniel-level';
-
-        let currentLevel = 1, maxNumber = 100, targetNumber = 0, attempts = 0, minTheoretical = 0;
-        let low = 1, high = 100, guesses = [], gameOver = false;
-
-        const screens = ['menu', 'game', 'levels', 'records', 'help'];
-        const statsEl = document.getElementById('stats');
-        const intervalEl = document.getElementById('interval');
-        const msgEl = document.getElementById('message');
-        const inputEl = document.getElementById('guessInput');
-        const gameArea = document.getElementById('game-area');
-        const endArea = document.getElementById('end-area');
-        const nextBtn = document.getElementById('nextLevelBtn');
-        const historyEl = document.getElementById('history');
-
-        function fmt(n) { return n.toLocaleString('fr-FR'); }
-        function levelMax(level) { return Math.pow(10, level + 1); }
-
-        // Nombre d'essais maximum garanti par la dichotomie : floor(log2(n)) + 1
-        function optimalAttempts(n) {
-            let count = 0;
-            while (n > 0) {
-                n = Math.floor(n / 2);
-                count++;
-            }
-            return count;
-        }
-
-        // ---------- Stockage ----------
-        function loadRecords() {
-            try { return JSON.parse(localStorage.getItem(RECORDS_KEY)) || {}; } catch (e) { return {}; }
-        }
-        function saveRecords(r) {
-            try { localStorage.setItem(RECORDS_KEY, JSON.stringify(r)); } catch (e) {}
-        }
-        function loadLevel() {
-            try {
-                const l = parseInt(localStorage.getItem(LEVEL_KEY));
-                if (l >= 1 && l <= MAX_LEVEL) return l;
-            } catch (e) {}
-            return 1;
-        }
-        function saveLevel(l) {
-            try { localStorage.setItem(LEVEL_KEY, String(l)); } catch (e) {}
-        }
-
-        // ---------- Navigation ----------
-        function showScreen(name) {
-            screens.forEach(s => {
-                document.getElementById('screen-' + s).classList.toggle('hidden', s !== name);
-            });
-        }
-
-        function showLevels() {
-            const list = document.getElementById('levels-list');
-            list.innerHTML = '';
-            for (let l = 1; l <= MAX_LEVEL; l++) {
-                const b = document.createElement('button');
-                b.textContent = `Niveau ${l} : 1 à ${fmt(levelMax(l))}` + (l === currentLevel ? '  ✓' : '');
-                b.onclick = () => { currentLevel = l; saveLevel(l); startGame(); };
-                list.appendChild(b);
-            }
-            showScreen('levels');
-        }
-
-        function showRecords() {
-            const list = document.getElementById('records-list');
-            list.innerHTML = '';
-            const records = loadRecords();
-            for (let l = 1; l <= MAX_LEVEL; l++) {
-                const row = document.createElement('div');
-                const optimal = optimalAttempts(levelMax(l));
-                const r = records[l];
-                row.textContent = r
-                    ? `Niveau ${l} (1 à ${fmt(levelMax(l))}) : record ${r.best} essais · ${r.games} partie(s) · optimal ${optimal}`
-                    : `Niveau ${l} (1 à ${fmt(levelMax(l))}) : pas encore joué · optimal ${optimal}`;
-                list.appendChild(row);
-            }
-            showScreen('records');
-        }
-
-        // ---------- Jeu ----------
-        function startGame() {
-            maxNumber = levelMax(currentLevel);
-            targetNumber = Math.floor(Math.random() * maxNumber) + 1;
-            attempts = 0;
-            guesses = [];
-            gameOver = false;
-            low = 1;
-            high = maxNumber;
-            minTheoretical = optimalAttempts(maxNumber);
-
-            statsEl.textContent = `Niveau ${currentLevel} | Cible : 1 à ${fmt(maxNumber)} (Optimal : ${minTheoretical} essais)`;
-            msgEl.textContent = "À vous de jouer.";
-            msgEl.style.color = "var(--text-color)";
-
-            inputEl.value = '';
-            gameArea.classList.remove('hidden');
-            endArea.classList.add('hidden');
-            renderHistory();
-            updateInterval();
-            showScreen('game');
-            inputEl.focus();
-        }
-
-        function updateInterval() {
-            intervalEl.textContent = `Essais : ${attempts} | Encore possible : ${fmt(low)} à ${fmt(high)}`;
-        }
-
-        function renderHistory() {
-            historyEl.innerHTML = '';
-            for (let i = guesses.length - 1; i >= 0; i--) {
-                const g = guesses[i];
-                const li = document.createElement('li');
-                const left = document.createElement('span');
-                left.textContent = `#${i + 1}  ${fmt(g.value)}`;
-                const right = document.createElement('span');
-                right.textContent = g.label;
-                right.className = g.cls;
-                li.appendChild(left);
-                li.appendChild(right);
-                historyEl.appendChild(li);
-            }
-        }
-
-        function checkGuess() {
-            if (gameOver) return;
-            const guess = Number(inputEl.value);
-
-            if (inputEl.value === '' || !Number.isInteger(guess) || guess < 1 || guess > maxNumber) {
-                msgEl.textContent = "Entrée invalide.";
-                msgEl.style.color = "orange";
-                inputEl.focus();
-                return;
-            }
-
-            if (guesses.some(g => g.value === guess)) {
-                msgEl.textContent = "Déjà proposé !";
-                msgEl.style.color = "orange";
-                inputEl.value = '';
-                inputEl.focus();
-                return;
-            }
-
-            attempts++;
-
-            if (guess < targetNumber) {
-                msgEl.textContent = "Trop petit !";
-                msgEl.style.color = "#00ffff";
-                if (guess + 1 > low) low = guess + 1;
-                guesses.push({ value: guess, label: 'Trop petit', cls: 'lt' });
-            } else if (guess > targetNumber) {
-                msgEl.textContent = "Trop grand !";
-                msgEl.style.color = "#ff00ff";
-                if (guess - 1 < high) high = guess - 1;
-                guesses.push({ value: guess, label: 'Trop grand', cls: 'gt' });
-            } else {
-                guesses.push({ value: guess, label: 'Trouvé !', cls: 'win' });
-                let scoreStr;
-                if (attempts < minTheoretical) scoreStr = `${attempts} essais. Chanceux !`;
-                else if (attempts === minTheoretical) scoreStr = "PARFAIT !";
-                else scoreStr = `${attempts} essais.`;
-                msgEl.textContent = `Bravo ! Trouvé en ${scoreStr}`;
-                msgEl.style.color = "#00ff00";
-                low = high = guess;
-                gameOver = true;
-                updateRecord();
-                gameArea.classList.add('hidden');
-                endArea.classList.remove('hidden');
-                nextBtn.classList.toggle('hidden', currentLevel >= MAX_LEVEL);
-                renderHistory();
-                updateInterval();
-                return;
-            }
-
-            renderHistory();
-            updateInterval();
-            inputEl.value = '';
-            inputEl.focus();
-        }
-
-        function updateRecord() {
-            const records = loadRecords();
-            const r = records[currentLevel] || { best: attempts, games: 0 };
-            r.games++;
-            if (attempts < r.best) r.best = attempts;
-            records[currentLevel] = r;
-            saveRecords(records);
-        }
-
-        function nextLevel() {
-            if (currentLevel < MAX_LEVEL) {
-                currentLevel++;
-                saveLevel(currentLevel);
-                startGame();
-            }
-        }
-
-        inputEl.addEventListener("keydown", function (event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                checkGuess();
-            }
-        });
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch((err) => console.log('Erreur Service Worker', err));
-            });
-        }
-
-        currentLevel = loadLevel();
-        showScreen('menu');
-    </script>
+    <script src="data/culture-facts.js"></script>
+    <script src="data/motivational-messages.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/badges.js"></script>
+    <script src="js/number-game.js"></script>
+    <script src="js/culture-quiz.js"></script>
+    <script src="js/app.js"></script>
 </body>
-            </html>
+</html>
