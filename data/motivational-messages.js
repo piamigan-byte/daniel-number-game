@@ -1,0 +1,22 @@
+const MOTIVATIONAL_MESSAGES = [
+    "Une victoire de plus, une raison de continuer !",
+    "Ton intelligence mérite d'être mise à l'épreuve.",
+    "Tu as trouvé la réponse, maintenant trouve ton prochain défi !",
+    "Chaque niveau révèle un peu plus ton potentiel.",
+    "La persévérance est ton meilleur allié.",
+    "Tu progresses, et cela se voit !",
+    "Un esprit curieux ne cesse jamais de grandir.",
+    "Le défi était difficile, mais tu as été plus difficile à arrêter !",
+    "La réussite appartient à ceux qui osent essayer.",
+    "Tu viens de transformer un défi en victoire.",
+    "Continue, le meilleur reste à découvrir !",
+    "Ton prochain succès commence maintenant.",
+    "Les erreurs enseignent, les victoires récompensent.",
+    "Un pas après l'autre, tu construis ta réussite.",
+    "Ton esprit est ton meilleur terrain de jeu.",
+    "Ne sous-estime jamais le pouvoir de la curiosité.",
+    "Tu n'as pas abandonné, et voilà le résultat !",
+    "La prochaine étape t'attend.",
+    "Chaque victoire est une nouvelle expérience.",
+    "Bravo ! Aujourd'hui, tu as encore repoussé tes limites."
+];
