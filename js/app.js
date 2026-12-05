@@ -42,7 +42,21 @@ function missingFiles() {
     if (typeof MOTIVATIONAL_MESSAGES === 'undefined') missing.push('data/motivational-messages.js');
     return missing;
 }
-
+/* Vérifie que tous les fichiers du cache sont bien en ligne (sinon le Service Worker ne s'installe pas) */
+const ASSET_LIST = [
+    'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png',
+    'css/style.css', 'css/themes.css', 'css/animations.css',
+    'js/storage.js', 'js/themes.js', 'js/badges.js', 'js/number-game.js', 'js/culture-quiz.js', 'js/app.js',
+    'data/culture-facts.js', 'data/motivational-messages.js'
+];
+function checkAssets() {
+    Promise.all(ASSET_LIST.map(p =>
+        fetch(p, { cache: 'no-store' }).then(r => (r.ok ? null : p)).catch(() => p)
+    )).then(results => {
+        const failed = results.filter(Boolean);
+        if (failed.length > 0) showError('Introuvable(s) en ligne : ' + failed.join(', '));
+    });
+}
 function initApp() {
     const splash = document.getElementById('splash');
     if (splash) splash.addEventListener('click', hideSplash);
